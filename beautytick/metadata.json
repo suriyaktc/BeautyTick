@@ -1,0 +1,13 @@
+{
+  "name": "BeautyTick",
+  "description": "BeautyTick: The ultimate AI Salon Intelligence platform featuring virtual try-on, grooming analysis, and predictive satisfaction scores.",
+  "requestFramePermissions": [
+    "camera"
+  ],
+  "majorCapabilities": [
+    "AI Virtual Try-On",
+    "Digital Beauty Twin",
+    "Franchise Intelligence Dashboard",
+    "Smart Booking System"
+  ]
+}

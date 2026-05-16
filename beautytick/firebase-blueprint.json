@@ -1,0 +1,97 @@
+{
+  "entities": {
+    "customer": {
+      "title": "Customer",
+      "description": "User profile and beauty history",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string" },
+        "email": { "type": "string" },
+        "displayName": { "type": "string" },
+        "photoURL": { "type": "string" },
+        "beautyTwin": {
+          "type": "object",
+          "properties": {
+            "faceShape": { "type": "string" },
+            "hairType": { "type": "string" },
+            "skinTone": { "type": "string" },
+            "history": { "type": "array" },
+            "allergies": { "type": "array" }
+          }
+        },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email"]
+    },
+    "stylist": {
+      "title": "Stylist",
+      "description": "Salon professional profile and performance",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string" },
+        "name": { "type": "string" },
+        "branchId": { "type": "string" },
+        "specialties": { "type": "array" },
+        "rating": { "type": "number" },
+        "satisfactionScore": { "type": "number" },
+        "status": { "type": "string", "enum": ["active", "training", "inactive"] }
+      },
+      "required": ["uid", "name", "branchId"]
+    },
+    "branch": {
+      "title": "Branch",
+      "description": "Physical salon location",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string" },
+        "location": { "type": "string" },
+        "managerUid": { "type": "string" },
+        "performanceScore": { "type": "number" }
+      },
+      "required": ["id", "name"]
+    },
+    "appointment": {
+      "title": "Appointment",
+      "description": "Booking and service outcome data",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "customerId": { "type": "string" },
+        "stylistId": { "type": "string" },
+        "branchId": { "type": "string" },
+        "serviceId": { "type": "string" },
+        "scheduledAt": { "type": "string", "format": "date-time" },
+        "status": { "type": "string", "enum": ["pending", "confirmed", "completed", "cancelled"] },
+        "outcome": {
+          "type": "object",
+          "properties": {
+            "confidenceScore": { "type": "number" },
+            "satisfactionScore": { "type": "number" },
+            "beforeImage": { "type": "string" },
+            "afterImage": { "type": "string" }
+          }
+        }
+      },
+      "required": ["customerId", "branchId", "scheduledAt"]
+    }
+  },
+  "firestore": {
+    "customers": {
+      "schema": "customer",
+      "description": "Collection of customer profiles"
+    },
+    "stylists": {
+      "schema": "stylist",
+      "description": "Collection of service providers"
+    },
+    "branches": {
+      "schema": "branch",
+      "description": "Collection of salon branches"
+    },
+    "appointments": {
+      "schema": "appointment",
+      "description": "Collection of all bookings"
+    }
+  }
+}
